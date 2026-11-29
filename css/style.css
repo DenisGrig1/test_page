@@ -42,7 +42,13 @@ button, a { -webkit-tap-highlight-color: transparent; }
   border-bottom: 1px solid var(--color-line);
 }
 
-
+.header-inner {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
 
 .logo {
   font-size: 29px;
