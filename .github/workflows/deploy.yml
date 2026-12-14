@@ -78,22 +78,22 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      # Повторно получаем исходный код репозитория
+      # Повторное получение исходного кода репозитория
       - name: Get source code
         uses: actions/checkout@v6
 
-      # Подготавливаем настройки GitHub Pages
+      # Подготовка настроек GitHub Pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      # Загружаем файлы сайта в специальный артефакт
+      # Загрузка файлов сайта в артефакт
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          # Загружаем содержимое корневой папки репозитория
+          # Загрузка содержимого корневой папки репозитория
           path: .
 
-      # Публикуем загруженный артефакт на GitHub Pages
+      # Публикация загруженного артефакта на GitHub Pages
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
