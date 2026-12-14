@@ -4,26 +4,39 @@ on:
   push:
     branches:
       - main
+
+  # Разрешение ручного запуска workflow через GitHub Actions.
   workflow_dispatch:
 
+# Разрешения, которые получает workflow
 permissions:
+  # Чтение содержимого репозитория
   contents: read
+  # Публикация сайта через GitHub Pages
   pages: write
+  # Получение токена для безопасной авторизации при публикации
   id-token: write
 
+# Управление параллельными запусками workflow
 concurrency:
+  # Общая группа для всех запусков публикации GitHub Pages
   group: pages
+  # Отменять предыдущий запуск, если начался новый
   cancel-in-progress: true
 
+# Задания
 jobs:
+
+  # Проверка файлов сайта (CI)
   validate:
     name: CI - Check website files
     runs-on: ubuntu-latest
-
     steps:
+      # Получение исходного кода репозитория
       - name: Get source code
         uses: actions/checkout@v6
 
+      # Проверка наличия обязательных файлов сайта
       - name: Check required files
         run: |
           test -f index.html
@@ -34,12 +47,13 @@ jobs:
           test -f js/script.js
           echo "All required website files exist."
 
+      # Проверка HTML-файлов
       - name: Check HTML parsing
         run: |
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-
+          
           class Checker(HTMLParser):
               pass
 
@@ -51,27 +65,35 @@ jobs:
               print(f"{filename}: parsed successfully")
           PY
 
+  # Публикация сайта (CD)
   deploy:
     name: CD - Deploy to GitHub Pages
     needs: validate
     runs-on: ubuntu-latest
 
+    # Настройки окружения GitHub Pages
     environment:
       name: github-pages
+      # steps.deployment.outputs.page_url — URL, полученный от шага Deploy website
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      # Повторно получаем исходный код репозитория
       - name: Get source code
         uses: actions/checkout@v6
 
+      # Подготавливаем настройки GitHub Pages
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      # Загружаем файлы сайта в специальный артефакт
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
+          # Загружаем содержимое корневой папки репозитория
           path: .
 
+      # Публикуем загруженный артефакт на GitHub Pages
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
