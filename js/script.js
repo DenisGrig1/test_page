@@ -1,5 +1,3 @@
-// Общие функции сайта FORMA
-
 document.addEventListener("DOMContentLoaded", () => {
   // Актуальный год в подвале всех страниц
   document.querySelectorAll("[data-year]").forEach((element) => {
